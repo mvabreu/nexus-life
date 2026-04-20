@@ -35,6 +35,7 @@ const CAT_COLORS: Record<string, string> = {
   casa:    'bg-blue-100 text-blue-700',
   pessoal: 'bg-gray-100 text-gray-600',
 }
+import { Task } from '../lib/types'; // Adjust the path as needed
 
 export function TaskItem({ task, onToggle }: { task: Task; onToggle: (t: Task) => void }) {
   return (
@@ -100,39 +101,3 @@ export function RankingCard() {
   )
 }
 
-// ============================================================
-// MoodPicker
-// ============================================================
-const MOODS = [
-  { emoji: '😔', label: 'Difícil', color: 'border-red-300 bg-red-50' },
-  { emoji: '😐', label: 'Neutro',  color: 'border-gray-300 bg-gray-50' },
-  { emoji: '😊', label: 'Bem',     color: 'border-green-300 bg-green-50' },
-  { emoji: '🤩', label: 'Incrível',color: 'border-amber-300 bg-amber-50' },
-]
-
-export function MoodPicker() {
-  const [selected, setSelected] = require('react').useState<number | null>(null)
-  return (
-    <div className="card">
-      <h2 className="font-medium text-gray-900 mb-3 text-sm">💭 Como você está hoje?</h2>
-      <div className="flex gap-3 justify-center">
-        {MOODS.map((m, i) => (
-          <button
-            key={m.label}
-            onClick={() => setSelected(i)}
-            className={`flex flex-col items-center gap-1 p-3 rounded-xl border-2 transition-all ${
-              selected === i
-                ? `${m.color} scale-110 shadow-sm`
-                : 'border-gray-100 hover:border-gray-200 hover:bg-gray-50'
-            }`}
-          >
-            <span className="text-2xl">{m.emoji}</span>
-            <span className="text-[10px] text-gray-500">{m.label}</span>
-          </button>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-export default StatCard
